@@ -352,6 +352,79 @@ footer small {
     max-width: 100px;
   }
 }
+  
+/* Indicador de ubicación actual */
+.you-are-here {
+    position: absolute;
+    left: 31.2%;
+    top: 66.5%;
+    transform: translate(-50%, -100%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+.you-are-here-label {
+    background: #ffffff;
+    color: #222222;
+    border: 2px solid #c8102e;
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    margin-bottom: 5px;
+}
+
+.you-are-here-label::before {
+    content: "●";
+    color: #c8102e;
+    margin-right: 7px;
+}
+
+.you-are-here-pin {
+    width: 34px;
+    height: 34px;
+    background: #c8102e;
+    border: 4px solid white;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    position: relative;
+}
+
+.you-are-here-pin::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-radius: 50%;
+    top: 9px;
+    left: 9px;
+}
+
+/* Aviso de ubicación */
+.location-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0f0f0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 18px;
+    color: #333;
+    font-size: 15px;
+}
+
+.location-notice span {
+    color: #c8102e;
+    font-size: 25px;
+}
+
 </style>
 </head>
 
