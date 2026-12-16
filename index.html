@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📍%3C/text%3E%3C/svg%3E">
 <title>OrientaUVM | Campus Villahermosa</title>
  
 <style>
@@ -495,22 +496,13 @@ body {
     -webkit-font-smoothing: antialiased;
 }
  
-header {
-    border-bottom: 4px solid #7d0019;
-}
+header { border-bottom: 4px solid #7d0019; }
  
 @media (min-width: 851px) {
-    header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-    }
+    header { position: sticky; top: 0; z-index: 50; }
 }
  
-.header-text h1 {
-    font-weight: 700;
-    letter-spacing: .3px;
-}
+.header-text h1 { font-weight: 700; letter-spacing: .3px; }
  
 .header-text p {
     text-transform: uppercase;
@@ -518,174 +510,6 @@ header {
     font-size: 13px;
     opacity: .9;
 }
- 
-.intro h2 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
- 
-.intro h2::before {
-    content: "";
-    width: 5px;
-    height: 26px;
-    background: var(--rojo);
-    border-radius: 3px;
-}
- 
-.mapa-contenedor,
-.panel {
-    border: 1px solid #e6e6ea;
-    border-radius: 16px;
-    box-shadow: 0 8px 28px rgba(20,20,40,.08);
-}
- 
-#mapa img {
-    border-radius: 10px;
-}
- 
-/* Letras del mapa */
- 
-.edificio {
-    border-width: 3px;
-    box-shadow: 0 3px 8px rgba(0,0,0,.3);
-    font-family: inherit;
-}
- 
-.edificio.seleccionado {
-    animation: pulso 1.6s ease-out infinite;
-}
- 
-@keyframes pulso {
-    0%   { box-shadow: 0 0 0 0 rgba(200,16,46,.55); }
-    70%  { box-shadow: 0 0 0 14px rgba(200,16,46,0); }
-    100% { box-shadow: 0 0 0 0 rgba(200,16,46,0); }
-}
- 
-.edificio::after {
-    content: attr(data-nombre);
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #222;
-    color: white;
-    font-size: 12px;
-    font-weight: normal;
-    line-height: 1.2;
-    white-space: nowrap;
-    padding: 6px 9px;
-    border-radius: 6px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .15s;
-}
- 
-.edificio:hover::after,
-.edificio:focus-visible::after {
-    opacity: 1;
-}
- 
-/* Línea de la ruta con borde blanco para que resalte */
- 
-#ruta-borde {
-    fill: none;
-    stroke: white;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    display: none;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
-}
- 
-#ruta {
-    filter: none;
-}
- 
-/* Avisos */
- 
-.location-notice {
-    background: white;
-    border: 1px solid #e6e6ea;
-    box-shadow: 0 4px 14px rgba(20,20,40,.05);
-}
- 
-.route-info {
-    background: white;
-    border: 1px solid #dbe7f3;
-    border-left: 5px solid var(--azul-ruta);
-    box-shadow: 0 4px 14px rgba(22,119,210,.08);
-}
- 
-.route-info p {
-    color: #555;
-    margin-top: 2px;
-}
- 
-.route-info button {
-    transition: background .2s, transform .1s;
-}
- 
-.route-info button:hover {
-    transform: translateY(-1px);
-}
- 
-/* Panel lateral */
- 
-.panel h3 {
-    font-size: 18px;
-    letter-spacing: .3px;
-    background: linear-gradient(110deg, #c8102e, #a00020);
-}
- 
-.buscador input {
-    background: #f7f7f9;
-    transition: border-color .2s, box-shadow .2s;
-}
- 
-.buscador input:focus {
-    background: white;
-    box-shadow: 0 0 0 3px rgba(200,16,46,.15);
-}
- 
-.lista-edificios button {
-    border-left: 3px solid transparent;
-    transition: background .15s, transform .15s;
-}
- 
-.lista-edificios button:hover {
-    transform: translateX(2px);
-}
- 
-.lista-edificios button.activo {
-    background: #fcecef;
-    border-left-color: var(--rojo);
-    font-weight: 600;
-}
- 
-/* Pie de página */
- 
-footer {
-    background: #1f1f23;
-    border-top: 4px solid var(--rojo);
-    line-height: 1.7;
-}
- 
-/* Accesibilidad */
- 
-:focus-visible {
-    outline: 3px solid rgba(22,119,210,.55);
-    outline-offset: 2px;
-}
- 
-@media (prefers-reduced-motion: reduce) {
-    #ruta,
-    .edificio.seleccionado {
-        animation: none;
-    }
-}
- 
-/* ===== MEJORAS VISUALES 2 ===== */
  
 .intro {
     background: white;
@@ -696,16 +520,9 @@ footer {
     box-shadow: 0 8px 28px rgba(20,20,40,.06);
 }
  
-.intro h2 {
-    font-size: 28px;
-}
+.intro h2 { font-size: 28px; }
  
-.datos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-}
+.datos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
  
 .dato {
     background: #fcecef;
@@ -716,13 +533,7 @@ footer {
     border-radius: 999px;
 }
  
-.accesos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-}
+.accesos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
  
 .accesos > span {
     font-size: 12px;
@@ -757,6 +568,161 @@ footer {
     box-shadow: 0 6px 14px rgba(200,16,46,.25);
 }
  
+.mapa-contenedor,
+.panel {
+    border: 1px solid #e6e6ea;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(20,20,40,.08);
+}
+ 
+#mapa img { border-radius: 10px; }
+ 
+/* Letras del mapa */
+ 
+.edificio {
+    border-width: 3px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.3);
+    font-family: inherit;
+}
+ 
+.edificio.seleccionado { animation: pulso 1.6s ease-out infinite; }
+ 
+@keyframes pulso {
+    0%   { box-shadow: 0 0 0 0 rgba(200,16,46,.55); }
+    70%  { box-shadow: 0 0 0 14px rgba(200,16,46,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,16,46,0); }
+}
+ 
+.edificio::after {
+    content: attr(data-nombre);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: white;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+    padding: 6px 9px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+}
+ 
+.edificio:hover::after,
+.edificio:focus-visible::after { opacity: 1; }
+ 
+/* Ruta con borde blanco para que resalte */
+ 
+#ruta-borde {
+    fill: none;
+    stroke: white;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: none;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+ 
+#ruta { filter: none; }
+ 
+.you-are-here-label { animation: flotar 2.2s ease-in-out infinite; }
+ 
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+ 
+/* Leyenda y avisos */
+ 
+.leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+    padding: 0 4px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.2;
+}
+ 
+.leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+ 
+.leyenda i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--rojo);
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px #ccc;
+}
+ 
+.leyenda i.azul { background: var(--azul-ruta); }
+ 
+.leyenda i.linea {
+    width: 26px;
+    height: 0;
+    border: none;
+    border-top: 3px dashed var(--azul-ruta);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+ 
+.location-notice {
+    background: white;
+    border: 1px solid #e6e6ea;
+    box-shadow: 0 4px 14px rgba(20,20,40,.05);
+}
+ 
+.route-info {
+    background: white;
+    border: 1px solid #dbe7f3;
+    border-left: 5px solid var(--azul-ruta);
+    box-shadow: 0 4px 14px rgba(22,119,210,.08);
+}
+ 
+.route-info.activo { animation: aparecer .35s ease-out; }
+ 
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+ 
+.route-info p { color: #555; margin-top: 2px; }
+ 
+.cerca { color: #145b9e; font-size: 13px; margin-top: 4px; }
+.cerca:empty { display: none; }
+ 
+.route-info .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+ 
+.route-info button {
+    min-height: 44px;
+    transition: background .2s, transform .1s;
+}
+ 
+.route-info button:hover { transform: translateY(-1px); }
+ 
+.route-info .secundario {
+    background: white;
+    color: var(--rojo);
+    border: 1px solid var(--rojo);
+}
+ 
+.route-info .secundario:hover { background: #fcecef; }
+ 
+/* Panel lateral */
+ 
+.panel h3 {
+    font-size: 18px;
+    letter-spacing: .3px;
+    background: linear-gradient(110deg, #c8102e, #a00020);
+}
+ 
 .etiqueta {
     display: inline-block;
     background: #fcecef;
@@ -770,31 +736,36 @@ footer {
     margin-bottom: 10px;
 }
  
-.etiqueta:empty {
-    display: none;
+.etiqueta:empty { display: none; }
+ 
+.buscador input {
+    background: #f7f7f9;
+    transition: border-color .2s, box-shadow .2s;
 }
  
-.icono-lista {
-    margin-left: auto;
-    font-size: 17px;
+.buscador input:focus {
+    background: white;
+    box-shadow: 0 0 0 3px rgba(200,16,46,.15);
 }
  
 .lista-edificios button {
     min-height: 44px;
+    border-left: 3px solid transparent;
+    transition: background .15s, transform .15s;
 }
  
-.route-info button {
-    min-height: 44px;
+.lista-edificios button:hover { transform: translateX(2px); }
+ 
+.lista-edificios button.activo {
+    background: #fcecef;
+    border-left-color: var(--rojo);
+    font-weight: 600;
 }
  
-.route-info.activo {
-    animation: aparecer .35s ease-out;
-}
+.icono-lista { margin-left: auto; font-size: 17px; }
  
-@keyframes aparecer {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: none; }
-}
+.sin-resultados { display: none; color: #777; font-size: 14px; padding: 10px 5px; }
+.sin-resultados.visible { display: block; }
  
 @media (min-width: 851px) {
     .panel {
@@ -805,14 +776,26 @@ footer {
     }
 }
  
-@media (max-width: 450px) {
-    .intro {
-        padding: 16px 18px;
-    }
+footer {
+    background: #1f1f23;
+    border-top: 4px solid var(--rojo);
+    line-height: 1.7;
+}
  
-    .intro h2 {
-        font-size: 22px;
-    }
+:focus-visible {
+    outline: 3px solid rgba(22,119,210,.55);
+    outline-offset: 2px;
+}
+ 
+@media (max-width: 450px) {
+    .intro { padding: 16px 18px; }
+    .intro h2 { font-size: 22px; }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    #ruta,
+    .edificio.seleccionado,
+    .you-are-here-label { animation: none; }
 }
 </style>
 </head>
@@ -917,6 +900,12 @@ footer {
  
             </div>
  
+            <div class="leyenda">
+                <span><i></i> Edificio</span>
+                <span><i class="azul"></i> Tótem (tu ubicación)</span>
+                <span><i class="linea"></i> Ruta a pie</span>
+            </div>
+ 
             <div class="location-notice">
                 <span>📍</span>
                 <strong>
@@ -933,11 +922,18 @@ footer {
                     <p id="route-description">
                         Ruta desde el tótem hasta el edificio.
                     </p>
+                    <p class="cerca" id="route-cerca"></p>
                 </div>
  
-                <button onclick="limpiarRuta()">
-                    Quitar recorrido
-                </button>
+                <div class="acciones">
+                    <button class="secundario" id="btn-compartir" onclick="copiarEnlace()">
+                        Copiar enlace
+                    </button>
+ 
+                    <button onclick="limpiarRuta()">
+                        Quitar recorrido
+                    </button>
+                </div>
  
             </div>
  
@@ -973,6 +969,10 @@ footer {
             <div class="lista-edificios">
  
                 <h4>Edificios del campus</h4>
+ 
+                <p class="sin-resultados" id="sin-resultados">
+                    No encontramos ese lugar. Prueba con otra palabra.
+                </p>
  
                 <div id="lista">
  
@@ -1168,6 +1168,94 @@ function medirRuta(puntos) {
         metros: Math.round(metros / 10) * 10,
         minutos: Math.max(1, Math.round(metros / METROS_POR_MINUTO))
     };
+ 
+}
+ 
+ 
+/* EDIFICIOS POR DONDE PASA LA RUTA (sirven como referencia) */
+ 
+/* distancia máxima para considerarlo "cerca" (en unidades del mapa, 11 ≈ 60 px) */
+const DISTANCIA_REFERENCIA = 11;
+ 
+let edificioActual = null;
+ 
+function distanciaASegmento(p, a, b) {
+ 
+    const k = 879 / 542;
+ 
+    const px = p[0] * k, py = p[1];
+    const ax = a[0] * k, ay = a[1];
+    const bx = b[0] * k, by = b[1];
+ 
+    const dx = bx - ax;
+    const dy = by - ay;
+    const largo = dx * dx + dy * dy;
+ 
+    let t = largo === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / largo;
+    t = Math.max(0, Math.min(1, t));
+ 
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+ 
+}
+ 
+function edificiosCercanos(puntos, destino) {
+ 
+    const lista = [];
+ 
+    Object.keys(edificios).forEach(letra => {
+ 
+        if (letra === destino) return;
+ 
+        const centro = posicionBoton(letra);
+        let minimo = Infinity;
+ 
+        for (let i = 1; i < puntos.length; i++) {
+            minimo = Math.min(
+                minimo,
+                distanciaASegmento(centro, puntos[i - 1], puntos[i])
+            );
+        }
+ 
+        if (minimo <= DISTANCIA_REFERENCIA) {
+            lista.push({ letra, distancia: minimo });
+        }
+ 
+    });
+ 
+    return lista
+        .sort((a, b) => a.distancia - b.distancia)
+        .slice(0, 3)
+        .map(({ letra }) => {
+            const nombre = edificios[letra].nombre;
+            return nombre.startsWith("Edificio")
+                ? nombre
+                : nombre + " (" + letra + ")";
+        });
+ 
+}
+ 
+ 
+/* COPIAR ENLACE DIRECTO A UN EDIFICIO */
+ 
+function copiarEnlace() {
+ 
+    if (!edificioActual) return;
+ 
+    const enlace = location.href.split("#")[0] + "#edificio=" + edificioActual;
+    const boton = document.getElementById("btn-compartir");
+ 
+    const aviso = () => {
+        boton.textContent = "¡Enlace copiado!";
+        setTimeout(() => { boton.textContent = "Copiar enlace"; }, 1800);
+    };
+ 
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(enlace).then(aviso, () => {
+            prompt("Copia este enlace:", enlace);
+        });
+    } else {
+        prompt("Copia este enlace:", enlace);
+    }
  
 }
  
@@ -1374,6 +1462,13 @@ function dibujarRuta(letra) {
         "Sigue la línea azul hasta el edificio " + letra +
         " · ≈ " + medida.metros + " m, " + medida.minutos + " min a pie.";
  
+    const cercanos = edificiosCercanos(puntos, letra);
+ 
+    document.getElementById("route-cerca").textContent =
+        cercanos.length
+            ? "Pasarás cerca de: " + cercanos.join(", ") + "."
+            : "";
+ 
 }
  
  
@@ -1384,6 +1479,8 @@ function seleccionarEdificio(letra) {
     const edificio = edificios[letra];
  
     if (!edificio) return;
+ 
+    edificioActual = letra;
  
     document.getElementById("titulo-lugar").textContent =
         letra + " · " + edificio.nombre;
@@ -1473,6 +1570,8 @@ function limpiarRuta() {
  
     routeInfo.classList.remove("activo");
  
+    edificioActual = null;
+ 
     document.querySelectorAll(".edificio").forEach(boton => {
         boton.classList.remove("seleccionado");
     });
@@ -1522,23 +1621,45 @@ document.querySelectorAll(".edificio").forEach(boton => {
 });
  
  
-/* BUSCADOR */
+/* BUSCADOR (ignora acentos y mayúsculas; también busca por tipo) */
+ 
+function normalizar(texto) {
+ 
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+ 
+}
  
 document.getElementById("busqueda").addEventListener("input", function() {
  
-    const texto = this.value.toLowerCase().trim();
+    const texto = normalizar(this.value);
+    let visibles = 0;
  
     document.querySelectorAll("#lista button").forEach(boton => {
  
-        const contenido = boton.textContent.toLowerCase();
+        const letra = boton.dataset.edificio;
  
-        boton.style.display = contenido.includes(texto)
-            ? "flex"
-            : "none";
+        const contenido = normalizar(
+            boton.textContent + " " + tipos[letra][0]
+        );
+ 
+        const coincide = contenido.includes(texto);
+ 
+        boton.style.display = coincide ? "flex" : "none";
+ 
+        if (coincide) visibles++;
  
     });
  
+    document
+        .getElementById("sin-resultados")
+        .classList.toggle("visible", visibles === 0);
+ 
 });
+ 
  
 /* ACCESOS RÁPIDOS */
  
@@ -1595,6 +1716,17 @@ function reiniciarTemporizador() {
 });
  
 reiniciarTemporizador();
+ 
+ 
+/* ABRIR UN EDIFICIO DESDE UN ENLACE (#edificio=G) */
+ 
+window.addEventListener("load", () => {
+ 
+    const enlace = location.hash.match(/edificio=([A-Na-n])/);
+ 
+    if (enlace) seleccionarEdificio(enlace[1].toUpperCase());
+ 
+});
  
 </script>
  
