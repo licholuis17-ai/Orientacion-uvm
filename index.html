@@ -1,4 +1,5 @@
-
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -184,7 +185,7 @@ main {
 #k { left: 73%; top: 52%; }
 #l { left: 74.4%; top: 36%; }
 #m { left: 58%; top: 43%; }
-#n { left: 55.2%; top: 29.3%; }
+#n { left: 54.9%; top: 29.3%; }
  
 /* INDICADOR AQUÍ ESTÁS - TÓTEM */
  
@@ -684,6 +685,136 @@ footer {
         animation: none;
     }
 }
+ 
+/* ===== MEJORAS VISUALES 2 ===== */
+ 
+.intro {
+    background: white;
+    border: 1px solid #e6e6ea;
+    border-left: 5px solid var(--rojo);
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 8px 28px rgba(20,20,40,.06);
+}
+ 
+.intro h2 {
+    font-size: 28px;
+}
+ 
+.datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+ 
+.dato {
+    background: #fcecef;
+    color: var(--rojo-oscuro);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+}
+ 
+.accesos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+ 
+.accesos > span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 4px;
+}
+ 
+.acceso {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #e0c4ca;
+    border-radius: 999px;
+    background: white;
+    color: var(--rojo-oscuro);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .15s, box-shadow .2s;
+}
+ 
+.acceso:hover {
+    background: var(--rojo);
+    border-color: var(--rojo);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(200,16,46,.25);
+}
+ 
+.etiqueta {
+    display: inline-block;
+    background: #fcecef;
+    color: var(--rojo-oscuro);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+ 
+.etiqueta:empty {
+    display: none;
+}
+ 
+.icono-lista {
+    margin-left: auto;
+    font-size: 17px;
+}
+ 
+.lista-edificios button {
+    min-height: 44px;
+}
+ 
+.route-info button {
+    min-height: 44px;
+}
+ 
+.route-info.activo {
+    animation: aparecer .35s ease-out;
+}
+ 
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+ 
+@media (min-width: 851px) {
+    .panel {
+        position: sticky;
+        top: 112px;
+        max-height: calc(100vh - 132px);
+        overflow-y: auto;
+    }
+}
+ 
+@media (max-width: 450px) {
+    .intro {
+        padding: 16px 18px;
+    }
+ 
+    .intro h2 {
+        font-size: 22px;
+    }
+}
 </style>
 </head>
  
@@ -709,18 +840,33 @@ footer {
             Selecciona un edificio para consultar su información
             y visualizar cómo llegar desde el tótem de orientación.
         </p>
+ 
+        <div class="datos">
+            <span class="dato">14 edificios</span>
+            <span class="dato">Rutas por los pasillos del campus</span>
+            <span class="dato">Inicio: tótem de orientación</span>
+        </div>
     </section>
  
     <div class="contenido">
  
         <section>
  
+            <div class="accesos">
+                <span>Accesos rápidos</span>
+                <button class="acceso" data-edificio="A">🎓 CAE</button>
+                <button class="acceso" data-edificio="G">📚 Biblioteca</button>
+                <button class="acceso" data-edificio="E">🍽️ Comida</button>
+                <button class="acceso" data-edificio="H">🎤 Auditorio</button>
+                <button class="acceso" data-edificio="M">🏋️ Gimnasio</button>
+            </div>
+ 
             <div class="mapa-contenedor">
  
                 <div id="mapa">
  
                     <img
-                        src="/Facultades.png"
+                        src="Facultades.png"
                         alt="Croquis de UVM Campus Villahermosa"
                     >
  
@@ -813,6 +959,8 @@ footer {
                         placeholder="Buscar edificio..."
                     >
                 </div>
+ 
+                <span class="etiqueta" id="etiqueta-lugar"></span>
  
                 <h4 id="titulo-lugar">Bienvenido</h4>
  
@@ -977,6 +1125,52 @@ const edificios = {
     }
  
 };
+ 
+ 
+/* TIPO E ÍCONO DE CADA EDIFICIO */
+ 
+const tipos = {
+    A: ["Servicios", "🎓"],
+    B: ["Salones", "🏫"],
+    C: ["Salones", "🏫"],
+    D: ["Salones", "🏫"],
+    E: ["Comida", "🍽️"],
+    F: ["Salones", "🏫"],
+    G: ["Biblioteca", "📚"],
+    H: ["Auditorio", "🎤"],
+    I: ["Salones", "🏫"],
+    J: ["Salones", "🏫"],
+    K: ["Salones", "🏫"],
+    L: ["Salones", "🏫"],
+    M: ["Deportes", "🏋️"],
+    N: ["Salones", "🏫"]
+};
+ 
+ 
+/* ESTIMACIÓN DE DISTANCIA Y TIEMPO A PIE
+   Cambia ANCHO_MAPA_METROS por lo que mide el campus de lado a lado
+   (puedes medirlo en Google Maps) para que el cálculo sea más exacto */
+ 
+const ANCHO_MAPA_METROS = 250;
+const ALTO_MAPA_METROS = ANCHO_MAPA_METROS * 542 / 879;
+const METROS_POR_MINUTO = 72;
+ 
+function medirRuta(puntos) {
+ 
+    let metros = 0;
+ 
+    for (let i = 1; i < puntos.length; i++) {
+        const dx = (puntos[i][0] - puntos[i - 1][0]) / 100 * ANCHO_MAPA_METROS;
+        const dy = (puntos[i][1] - puntos[i - 1][1]) / 100 * ALTO_MAPA_METROS;
+        metros += Math.hypot(dx, dy);
+    }
+ 
+    return {
+        metros: Math.round(metros / 10) * 10,
+        minutos: Math.max(1, Math.round(metros / METROS_POR_MINUTO))
+    };
+ 
+}
  
  
 /* RECORRIDOS DESDE EL TÓTEM */
@@ -1175,8 +1369,11 @@ function dibujarRuta(letra) {
     document.getElementById("route-title").textContent =
         "Ruta hacia " + edificios[letra].nombre;
  
+    const medida = medirRuta(puntos);
+ 
     document.getElementById("route-description").textContent =
-        "Sigue la línea azul desde el tótem hasta el edificio " + letra + ".";
+        "Sigue la línea azul hasta el edificio " + letra +
+        " · ≈ " + medida.metros + " m, " + medida.minutos + " min a pie.";
  
 }
  
@@ -1194,6 +1391,9 @@ function seleccionarEdificio(letra) {
  
     document.getElementById("descripcion-lugar").textContent =
         edificio.descripcion;
+ 
+    document.getElementById("etiqueta-lugar").textContent =
+        tipos[letra][1] + " " + tipos[letra][0];
  
     /* ACTUALIZAR MARCADOR DEL MAPA */
  
@@ -1285,10 +1485,26 @@ function limpiarRuta() {
     document.getElementById("titulo-lugar").textContent =
         "Bienvenido";
  
+    document.getElementById("etiqueta-lugar").textContent = "";
+ 
     document.getElementById("descripcion-lugar").textContent =
         "Selecciona una letra del mapa o un edificio de la lista para consultar su ubicación.";
  
 }
+ 
+ 
+/* ÍCONO DE CADA EDIFICIO EN LA LISTA */
+ 
+document.querySelectorAll("#lista button").forEach(boton => {
+ 
+    const icono = document.createElement("span");
+ 
+    icono.className = "icono-lista";
+    icono.textContent = tipos[boton.dataset.edificio][1];
+ 
+    boton.appendChild(icono);
+ 
+});
  
  
 /* NOMBRE AL PASAR EL CURSOR SOBRE LAS LETRAS */
@@ -1324,6 +1540,62 @@ document.getElementById("busqueda").addEventListener("input", function() {
     });
  
 });
+ 
+/* ACCESOS RÁPIDOS */
+ 
+document.querySelectorAll(".acceso").forEach(boton => {
+ 
+    boton.addEventListener("click", () => {
+ 
+        seleccionarEdificio(boton.dataset.edificio);
+ 
+    });
+ 
+});
+ 
+ 
+/* TECLA ESC: QUITAR RECORRIDO */
+ 
+document.addEventListener("keydown", evento => {
+ 
+    if (evento.key === "Escape") limpiarRuta();
+ 
+});
+ 
+ 
+/* MODO TÓTEM: SI NADIE LO USA, LA PANTALLA SE LIMPIA SOLA */
+ 
+const SEGUNDOS_INACTIVIDAD = 60;
+ 
+let temporizador;
+ 
+function reiniciarPantalla() {
+ 
+    limpiarRuta();
+ 
+    const buscador = document.getElementById("busqueda");
+ 
+    buscador.value = "";
+    buscador.dispatchEvent(new Event("input"));
+ 
+}
+ 
+function reiniciarTemporizador() {
+ 
+    clearTimeout(temporizador);
+ 
+    temporizador = setTimeout(
+        reiniciarPantalla,
+        SEGUNDOS_INACTIVIDAD * 1000
+    );
+ 
+}
+ 
+["pointerdown", "keydown", "touchstart", "mousemove"].forEach(evento => {
+    document.addEventListener(evento, reiniciarTemporizador);
+});
+ 
+reiniciarTemporizador();
  
 </script>
  
