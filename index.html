@@ -1,4 +1,5 @@
-
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -796,6 +797,194 @@ footer {
     #ruta,
     .edificio.seleccionado,
     .you-are-here-label { animation: none; }
+}
+ 
+/* ===== VERSIÓN CELULAR ===== */
+ 
+html { -webkit-text-size-adjust: 100%; }
+ 
+button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+ 
+/* en pantallas táctiles no hay "pasar el cursor": se oculta el globo con el nombre */
+@media (hover: none) {
+    .edificio::after { display: none; }
+}
+ 
+@keyframes pulso-movil {
+    0%   { box-shadow: 0 0 0 0 rgba(200,16,46,.55); }
+    70%  { box-shadow: 0 0 0 9px rgba(200,16,46,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,16,46,0); }
+}
+ 
+@media (max-width: 850px) {
+ 
+    /* Encabezado compacto */
+ 
+    header { padding: 10px 4%; gap: 12px; border-bottom-width: 3px; }
+ 
+    .logo { padding-right: 12px; border-right-width: 1px; }
+ 
+    .logo img { width: 86px !important; }
+ 
+    .header-text h1 { font-size: 18px; }
+ 
+    .header-text p { font-size: 11px; letter-spacing: 1px; margin-top: 2px; }
+ 
+    main { margin: 14px auto 10px; }
+ 
+    /* Introducción */
+ 
+    .intro { padding: 14px 16px; margin-bottom: 14px; border-radius: 14px; }
+    .intro h2 { font-size: 20px; margin-bottom: 5px; }
+    .intro h2::before { height: 20px; }
+    .intro p { font-size: 14px; line-height: 1.45; }
+    .datos { display: none; }
+    .dato { font-size: 11.5px; padding: 5px 10px; }
+ 
+    /* Orden en el celular: accesos > mapa > ruta > leyenda > aviso */
+ 
+    .contenido { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+ 
+    .contenido > section {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+ 
+    .accesos { order: 0; }
+    .mapa-contenedor { order: 1; }
+    .route-info { order: 2; }
+    .leyenda { order: 3; }
+    .location-notice { order: 4; }
+ 
+    /* Accesos rápidos en una sola fila que se desliza */
+ 
+    .accesos {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+ 
+    .accesos::-webkit-scrollbar { display: none; }
+ 
+    .accesos > span { display: none; }
+ 
+    .acceso {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+ 
+    /* Mapa */
+ 
+    .mapa-contenedor { padding: 8px; border-radius: 14px; scroll-margin-top: 8px; }
+ 
+    #mapa img { border-radius: 8px; }
+ 
+    .edificio {
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        font-size: 11px;
+        border-width: 2px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.3);
+    }
+ 
+    /* zona de toque más grande que el círculo, sin que se vea */
+    .edificio::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+    }
+ 
+    .edificio:hover,
+    .edificio.seleccionado {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+ 
+    .edificio.seleccionado { animation-name: pulso-movil; }
+ 
+    .you-are-here-label {
+        font-size: 8px;
+        padding: 3px 6px;
+        margin-bottom: 2px;
+        border-width: 1.5px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.2);
+        animation: none;
+    }
+ 
+    .you-are-here-label::before { display: none; }
+ 
+    .you-are-here-pin { width: 18px; height: 18px; border-width: 3px; }
+ 
+    .you-are-here-pin::after { width: 6px; height: 6px; top: 3px; left: 3px; }
+ 
+    #ruta { stroke-width: 0.55; }
+    #ruta-borde { stroke-width: 1.2; }
+ 
+    /* Avisos y leyenda */
+ 
+    .leyenda { gap: 6px 14px; font-size: 12px; margin-top: 8px; }
+    .leyenda i { width: 12px; height: 12px; }
+    .leyenda i.linea { width: 22px; }
+ 
+    .location-notice { padding: 10px 14px; margin-top: 10px; font-size: 13px; gap: 10px; }
+    .location-notice span { font-size: 20px; }
+ 
+    .route-info { padding: 12px 14px; margin-top: 10px; font-size: 13px; }
+ 
+    .route-info .acciones { width: 100%; }
+ 
+    .route-info .acciones button {
+        flex: 1;
+        min-height: 42px;
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+ 
+    /* Panel */
+ 
+    .panel { border-radius: 14px; }
+    .panel h3 { padding: 13px 15px; font-size: 16px; }
+    .panel-contenido { padding: 14px; }
+    .panel-contenido h4 { font-size: 19px; }
+    .panel-contenido p { min-height: 0; }
+ 
+    /* 16px evita que el iPhone haga zoom al tocar el buscador */
+    .buscador input { font-size: 16px; padding: 11px 12px; }
+ 
+    .lista-edificios { padding: 12px 14px; }
+    .lista-edificios button { min-height: 42px; }
+ 
+    footer { padding: 16px 14px; margin-top: 24px; font-size: 12px; }
+}
+ 
+@media (max-width: 380px) {
+ 
+    .edificio { width: 19px; height: 19px; font-size: 10px; }
+ 
+    .edificio::before { inset: -7px; }
+ 
+    .logo img { width: 72px !important; }
+ 
+    .header-text h1 { font-size: 16px; }
+ 
+    .intro h2 { font-size: 18px; }
+ 
+    .dato:nth-child(3) { display: none; }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    .edificio.seleccionado { animation: none; }
 }
 </style>
 </head>
@@ -1703,6 +1892,9 @@ function reiniciarPantalla() {
 function reiniciarTemporizador() {
  
     clearTimeout(temporizador);
+ 
+    /* solo en pantallas grandes (tótem); en celular no se borra la ruta */
+    if (window.innerWidth <= 850) return;
  
     temporizador = setTimeout(
         reiniciarPantalla,
