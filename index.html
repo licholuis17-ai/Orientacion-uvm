@@ -13,6 +13,7 @@
     --gris: #f3f3f3;
     --texto: #252525;
     --blanco: #ffffff;
+    --azul-ruta: #1677d2;
 }
 
 * {
@@ -111,82 +112,34 @@ main {
     border-radius: 5px;
 }
 
-/* SISTEMA DE RECORRIDOS */
+/* CAPA DE RECORRIDO */
 
-#ruta-svg {
+#capa-ruta {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 4;
-    overflow: visible;
+    z-index: 3;
     pointer-events: none;
+    overflow: visible;
 }
 
-#ruta-trazo {
+#ruta {
     fill: none;
-    stroke: #1677d2;
-    stroke-width: 0.85;
+    stroke: var(--azul-ruta);
+    stroke-width: 0.65;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 1.8 1.1;
-    filter: drop-shadow(0 0.35px 0.35px rgba(0,0,0,.35));
-}
-
-#ruta-inicio, #ruta-fin {
-    stroke: white;
-    stroke-width: 0.7;
-}
-
-#ruta-inicio {
-    fill: #16834a;
-}
-
-#ruta-fin {
-    fill: #c8102e;
-}
-
-.ruta-controles {
+    stroke-dasharray: 1.5 1.1;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
     display: none;
-    margin-top: 14px;
-    padding: 14px;
-    background: #f5f8fc;
-    border: 1px solid #d8e4f2;
-    border-radius: 10px;
+    animation: animarRuta 1s linear infinite;
 }
 
-.ruta-controles.visible {
-    display: block;
-}
-
-.ruta-controles button {
-    border: 0;
-    background: var(--rojo);
-    color: white;
-    padding: 10px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    margin: 8px 6px 0 0;
-}
-
-.ruta-controles button.secundario {
-    background: #555;
-}
-
-#pasos-ruta {
-    margin-top: 9px;
-    padding-left: 20px;
-    color: #444;
-    font-size: 13px;
-    line-height: 1.55;
-}
-
-.aviso-ruta {
-    margin-top: 9px;
-    font-size: 12px;
-    color: #666;
-    line-height: 1.4;
+@keyframes animarRuta {
+    to {
+        stroke-dashoffset: -5.2;
+    }
 }
 
 /* BOTONES DE LOS EDIFICIOS */
@@ -215,12 +168,12 @@ main {
     z-index: 10;
 }
 
-/* POSICIONES DE EDIFICIOS */
+/* POSICIONES ORIGINALES DE EDIFICIOS */
 
 #a { left: 25.1%; top: 78%; }
 #b { left: 15.2%; top: 72%; }
 #c { left: 7%; top: 69%; }
-#d { left: 11.3%; top: 42%; }
+#d { left: 11.5%; top: 42%; }
 #e { left: 21.5%; top: 43%; }
 #f { left: 31.8%; top: 43%; }
 #g { left: 43.9%; top: 56%; }
@@ -232,12 +185,12 @@ main {
 #m { left: 58%; top: 43%; }
 #n { left: 54.9%; top: 29.3%; }
 
-/* INDICADOR AQUÍ ESTÁS */
+/* INDICADOR AQUÍ ESTÁS - TÓTEM */
 
 .you-are-here {
     position: absolute;
-    left: 40.5%;
-    top: 86%;
+    left: 29.6%;
+    top: 65%;
     transform: translate(-50%, -100%);
     z-index: 15;
     display: flex;
@@ -305,6 +258,45 @@ main {
 .location-notice span {
     font-size: 25px;
     color: var(--rojo);
+}
+
+/* INFORMACIÓN DEL RECORRIDO */
+
+.route-info {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #e8f2fc;
+    border: 1px solid #b8d8f5;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.route-info.activo {
+    display: flex;
+}
+
+.route-info strong {
+    color: #145b9e;
+}
+
+.route-info button {
+    background: var(--rojo);
+    color: white;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.route-info button:hover {
+    background: var(--rojo-oscuro);
 }
 
 /* PANEL LATERAL */
@@ -497,8 +489,6 @@ footer strong {
 
 <body>
 
-<!-- ENCABEZADO -->
-
 <header>
     <div class="logo">UVM</div>
 
@@ -510,19 +500,16 @@ footer strong {
 
 <main>
 
-    <!-- INTRODUCCIÓN -->
-
     <section class="intro">
         <h2>Encuentra tu ubicación</h2>
         <p>
             Explora el mapa interactivo de UVM Campus Villahermosa.
-            Selecciona un edificio para consultar su información y solicitar una ruta desde el acceso principal.
+            Selecciona un edificio para consultar su información
+            y visualizar cómo llegar desde el tótem de orientación.
         </p>
     </section>
 
     <div class="contenido">
-
-        <!-- MAPA INTERACTIVO -->
 
         <section>
 
@@ -535,26 +522,17 @@ footer strong {
                         alt="Croquis de UVM Campus Villahermosa"
                     >
 
-                    <!-- LA RUTA SE DIBUJA AQUÍ -->
+                    <!-- CAPA SVG PARA LOS RECORRIDOS -->
 
-                    <svg id="ruta-svg"
-                         viewBox="0 0 100 100"
-                         preserveAspectRatio="none"
-                         aria-hidden="true">
-
-                        <polyline id="ruta-trazo" points=""></polyline>
-
-                        <circle id="ruta-inicio"
-                                cx="40.5"
-                                cy="86"
-                                r="1.8"
-                                style="display:none"></circle>
-
-                        <circle id="ruta-fin"
-                                cx="0"
-                                cy="0"
-                                r="2"
-                                style="display:none"></circle>
+                    <svg
+                        id="capa-ruta"
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                    >
+                        <polyline
+                            id="ruta"
+                            points=""
+                        />
                     </svg>
 
                     <!-- EDIFICIOS -->
@@ -574,11 +552,11 @@ footer strong {
                     <button class="edificio" id="m" data-edificio="M">M</button>
                     <button class="edificio" id="n" data-edificio="N">N</button>
 
-                    <!-- INDICADOR AQUÍ ESTÁS -->
+                    <!-- TÓTEM: PUNTO DE INICIO FIJO -->
 
                     <div class="you-are-here">
                         <div class="you-are-here-label">
-                            Inicio: acceso principal
+                            Aquí estás
                         </div>
 
                         <div class="you-are-here-pin"></div>
@@ -588,13 +566,28 @@ footer strong {
 
             </div>
 
-            <!-- AVISO -->
-
             <div class="location-notice">
                 <span>📍</span>
                 <strong>
-                    El recorrido inicia en el acceso principal. La ruta es orientativa y no utiliza GPS.
+                    Tu punto de inicio es el tótem de orientación.
                 </strong>
+            </div>
+
+            <!-- INFORMACIÓN DE LA RUTA -->
+
+            <div class="route-info" id="route-info">
+
+                <div>
+                    <strong id="route-title">Recorrido activo</strong>
+                    <p id="route-description">
+                        Ruta desde el tótem hasta el edificio.
+                    </p>
+                </div>
+
+                <button onclick="limpiarRuta()">
+                    Quitar recorrido
+                </button>
+
             </div>
 
         </section>
@@ -621,33 +614,6 @@ footer strong {
                     Selecciona una letra del mapa o un edificio
                     de la lista para consultar su ubicación.
                 </p>
-
-                <!-- CONTROLES DE RECORRIDO -->
-
-                <div id="ruta-controles" class="ruta-controles">
-
-                    <strong>Cómo llegar</strong>
-
-                    <p id="resumen-ruta"
-                       style="min-height:0; margin-top:6px;"></p>
-
-                    <ol id="pasos-ruta"></ol>
-
-                    <button type="button" id="btn-ruta">
-                        Trazar ruta
-                    </button>
-
-                    <button type="button"
-                            id="btn-limpiar-ruta"
-                            class="secundario">
-                        Quitar ruta
-                    </button>
-
-                    <p class="aviso-ruta">
-                        Recorrido de demostración: confirma los pasillos y accesos reales del campus antes de publicarlo.
-                    </p>
-
-                </div>
 
             </div>
 
@@ -806,18 +772,165 @@ const edificios = {
 
 };
 
-/* VARIABLES DEL SISTEMA DE RUTAS */
 
-let destinoActual = null;
+/* RECORRIDOS DESDE EL TÓTEM */
 
-const panelRuta = document.getElementById("ruta-controles");
-const trazoRuta = document.getElementById("ruta-trazo");
-const puntoInicio = document.getElementById("ruta-inicio");
-const puntoFin = document.getElementById("ruta-fin");
-const resumenRuta = document.getElementById("resumen-ruta");
-const pasosRuta = document.getElementById("pasos-ruta");
+const recorridos = {
 
-/* FUNCIÓN PARA MOSTRAR INFORMACIÓN */
+    A: [
+        [29.6, 65],
+        [29.6, 69],
+        [28, 73],
+        [26.5, 76],
+        [25.1, 78]
+    ],
+
+    B: [
+        [29.6, 65],
+        [25, 66],
+        [21, 68],
+        [17, 70],
+        [15.2, 72]
+    ],
+
+    C: [
+        [29.6, 65],
+        [24, 65],
+        [18, 66],
+        [12, 68],
+        [7, 69]
+    ],
+
+    D: [
+        [29.6, 65],
+        [27, 61],
+        [22, 55],
+        [17, 49],
+        [13, 45],
+        [11.5, 42]
+    ],
+
+    E: [
+        [29.6, 65],
+        [28, 59],
+        [26, 53],
+        [24, 48],
+        [21.5, 43]
+    ],
+
+    F: [
+        [29.6, 65],
+        [32, 60],
+        [33, 54],
+        [32, 48],
+        [31.8, 43]
+    ],
+
+    G: [
+        [29.6, 65],
+        [34, 64],
+        [38, 62],
+        [42, 59],
+        [43.9, 56]
+    ],
+
+    H: [
+        [29.6, 65],
+        [36, 65],
+        [43, 63],
+        [50, 60],
+        [55.3, 56]
+    ],
+
+    I: [
+        [29.6, 65],
+        [38, 65],
+        [47, 64],
+        [55, 61],
+        [62.7, 57]
+    ],
+
+    J: [
+        [29.6, 65],
+        [39, 67],
+        [50, 68],
+        [61, 68],
+        [68, 67],
+        [73, 65]
+    ],
+
+    K: [
+        [29.6, 65],
+        [40, 65],
+        [50, 62],
+        [60, 58],
+        [68, 55],
+        [73, 52]
+    ],
+
+    L: [
+        [29.6, 65],
+        [40, 62],
+        [50, 58],
+        [60, 52],
+        [68, 44],
+        [74.4, 36]
+    ],
+
+    M: [
+        [29.6, 65],
+        [37, 61],
+        [44, 56],
+        [51, 49],
+        [58, 43]
+    ],
+
+    N: [
+        [29.6, 65],
+        [38, 60],
+        [45, 53],
+        [51, 43],
+        [55, 35],
+        [54.9, 29.3]
+    ]
+
+};
+
+
+/* ELEMENTOS DEL RECORRIDO */
+
+const ruta = document.getElementById("ruta");
+const routeInfo = document.getElementById("route-info");
+
+
+/* DIBUJAR RECORRIDO */
+
+function dibujarRuta(letra) {
+
+    const puntos = recorridos[letra];
+
+    if (!puntos) return;
+
+    const coordenadas = puntos
+        .map(punto => punto.join(","))
+        .join(" ");
+
+    ruta.setAttribute("points", coordenadas);
+
+    ruta.style.display = "block";
+
+    routeInfo.classList.add("activo");
+
+    document.getElementById("route-title").textContent =
+        "Ruta hacia " + edificios[letra].nombre;
+
+    document.getElementById("route-description").textContent =
+        "Sigue la línea azul desde el tótem hasta el edificio " + letra + ".";
+
+}
+
+
+/* MOSTRAR INFORMACIÓN Y RECORRIDO */
 
 function seleccionarEdificio(letra) {
 
@@ -825,13 +938,13 @@ function seleccionarEdificio(letra) {
 
     if (!edificio) return;
 
-    destinoActual = letra;
-
     document.getElementById("titulo-lugar").textContent =
         letra + " · " + edificio.nombre;
 
     document.getElementById("descripcion-lugar").textContent =
         edificio.descripcion;
+
+    /* ACTUALIZAR MARCADOR DEL MAPA */
 
     document.querySelectorAll(".edificio").forEach(boton => {
         boton.classList.remove("seleccionado");
@@ -845,171 +958,78 @@ function seleccionarEdificio(letra) {
         botonSeleccionado.classList.add("seleccionado");
     }
 
-    /* Mostrar controles y limpiar el recorrido anterior */
+    /* ACTUALIZAR BOTÓN DE LA LISTA */
 
-    limpiarDibujoRuta();
+    document.querySelectorAll("#lista button").forEach(boton => {
 
-    panelRuta.classList.add("visible");
+        boton.style.background =
+            boton.dataset.edificio === letra
+                ? "#fcecef"
+                : "white";
 
-    resumenRuta.textContent =
-        "Destino seleccionado: " + edificio.nombre +
-        ". Presiona «Trazar ruta» para ver el recorrido desde el acceso principal.";
+    });
 
-    pasosRuta.innerHTML = "";
+    /* DIBUJAR NUEVA RUTA */
+
+    dibujarRuta(letra);
+
 }
+
 
 /* CLIC EN LOS MARCADORES DEL MAPA */
 
 document.querySelectorAll(".edificio").forEach(boton => {
 
     boton.addEventListener("click", () => {
+
         seleccionarEdificio(boton.dataset.edificio);
+
     });
 
 });
+
 
 /* CLIC EN LA LISTA */
 
 document.querySelectorAll("#lista button").forEach(boton => {
 
     boton.addEventListener("click", () => {
+
         seleccionarEdificio(boton.dataset.edificio);
+
     });
 
 });
 
-/* NAVEGACIÓN INTERNA: RUTAS ORIENTATIVAS
-   Coordenadas expresadas como porcentajes del croquis.
-   Ajusta estos puntos cuando confirmes los pasillos y puertas reales. */
 
-const rutas = {
-
-    A: [[40.5,86],[40,79],[34,79],[29,79],[25.1,78]],
-
-    B: [[40.5,86],[40,79],[31,79],[23,77],[18,74],[15.2,72]],
-
-    C: [[40.5,86],[40,79],[31,79],[23,77],[15,73],[7,69]],
-
-    D: [[40.5,86],[40,79],[36,72],[34,63],[28,55],[20,49],[11.3,42]],
-
-    E: [[40.5,86],[40,79],[36,72],[34,63],[29,55],[24,49],[21.5,43]],
-
-    F: [[40.5,86],[40,79],[38,72],[36,63],[34,54],[31.8,43]],
-
-    G: [[40.5,86],[40,79],[44,73],[45,65],[43.9,56]],
-
-    H: [[40.5,86],[47,79],[53,73],[55,65],[55.3,56]],
-
-    I: [[40.5,86],[47,79],[55,75],[61,68],[62.7,57]],
-
-    J: [[40.5,86],[47,79],[55,75],[63,72],[70,69],[73,65]],
-
-    K: [[40.5,86],[47,79],[55,75],[63,72],[68,64],[71,58],[73,52]],
-
-    L: [[40.5,86],[47,79],[55,75],[63,72],[68,64],[71,53],[74.4,36]],
-
-    M: [[40.5,86],[47,79],[54,72],[57,61],[58,43]],
-
-    N: [[40.5,86],[47,79],[54,72],[58,61],[58,48],[56,38],[54.9,29.3]]
-
-};
-
-/* DIBUJAR RECORRIDO */
-
-function mostrarRuta(letra) {
-
-    const puntos = rutas[letra];
-
-    if (!puntos) return;
-
-    trazoRuta.setAttribute(
-        "points",
-        puntos.map(p => `${p[0]},${p[1]}`).join(" ")
-    );
-
-    const destino = puntos[puntos.length - 1];
-
-    puntoInicio.style.display = "block";
-    puntoFin.style.display = "block";
-
-    puntoFin.setAttribute("cx", destino[0]);
-    puntoFin.setAttribute("cy", destino[1]);
-
-    const nombre = edificios[letra].nombre;
-
-    resumenRuta.textContent =
-        `Desde el acceso principal hasta ${letra} · ${nombre}.`;
-
-    pasosRuta.innerHTML = "";
-
-    const instrucciones = [
-        "Comienza en el acceso principal señalado en el mapa.",
-        "Sigue el recorrido azul marcado sobre el croquis.",
-        `Continúa hasta el marcador ${letra}; habrás llegado a tu destino.`
-    ];
-
-    instrucciones.forEach(texto => {
-
-        const li = document.createElement("li");
-
-        li.textContent = texto;
-
-        pasosRuta.appendChild(li);
-
-    });
-
-    panelRuta.classList.add("visible");
-}
-
-/* LIMPIAR SOLAMENTE EL DIBUJO */
-
-function limpiarDibujoRuta() {
-
-    trazoRuta.setAttribute("points", "");
-
-    puntoInicio.style.display = "none";
-    puntoFin.style.display = "none";
-}
-
-/* QUITAR RUTA Y OCULTAR CONTROLES */
+/* QUITAR RECORRIDO */
 
 function limpiarRuta() {
 
-    limpiarDibujoRuta();
+    ruta.style.display = "none";
 
-    destinoActual = null;
+    ruta.setAttribute("points", "");
 
-    panelRuta.classList.remove("visible");
+    routeInfo.classList.remove("activo");
+
+    document.querySelectorAll(".edificio").forEach(boton => {
+        boton.classList.remove("seleccionado");
+    });
+
+    document.querySelectorAll("#lista button").forEach(boton => {
+        boton.style.background = "white";
+    });
+
+    document.getElementById("titulo-lugar").textContent =
+        "Bienvenido";
+
+    document.getElementById("descripcion-lugar").textContent =
+        "Selecciona una letra del mapa o un edificio de la lista para consultar su ubicación.";
+
 }
 
-/* BOTÓN TRAZAR RUTA */
 
-document.getElementById("btn-ruta").addEventListener("click", () => {
-
-    if (destinoActual) {
-        mostrarRuta(destinoActual);
-    }
-
-});
-
-/* BOTÓN QUITAR RUTA */
-
-document.getElementById("btn-limpiar-ruta").addEventListener("click", () => {
-
-    limpiarDibujoRuta();
-
-    if (destinoActual) {
-
-        resumenRuta.textContent =
-            "Puedes volver a trazar el recorrido desde el acceso principal.";
-
-        pasosRuta.innerHTML = "";
-
-    }
-
-});
-
-/* BUSCADOR DE EDIFICIOS */
+/* BUSCADOR */
 
 document.getElementById("busqueda").addEventListener("input", function() {
 
@@ -1031,3 +1051,4 @@ document.getElementById("busqueda").addEventListener("input", function() {
 
 </body>
 </html>
+
