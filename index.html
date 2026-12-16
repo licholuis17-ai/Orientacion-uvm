@@ -1,10 +1,13 @@
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c8102e">
 <title>OrientaUVM | Campus Villahermosa</title>
-
+ 
 <style>
 :root {
     --rojo: #c8102e;
@@ -14,21 +17,21 @@
     --blanco: #ffffff;
     --azul-ruta: #1677d2;
 }
-
+ 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
+ 
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f7f7f7;
     color: var(--texto);
 }
-
+ 
 /* ENCABEZADO */
-
+ 
 header {
     background: linear-gradient(110deg, #c8102e, #a00020);
     color: white;
@@ -38,7 +41,7 @@ header {
     gap: 20px;
     box-shadow: 0 3px 10px rgba(0,0,0,.15);
 }
-
+ 
 .logo {
     font-size: 43px;
     font-weight: 900;
@@ -46,50 +49,50 @@ header {
     border-right: 2px solid white;
     padding-right: 22px;
 }
-
+ 
 .header-text h1 {
     font-size: 27px;
 }
-
+ 
 .header-text p {
     font-size: 15px;
     margin-top: 4px;
 }
-
+ 
 /* CONTENIDO PRINCIPAL */
-
+ 
 main {
     width: 92%;
     max-width: 1450px;
     margin: 30px auto;
 }
-
+ 
 .intro {
     margin-bottom: 22px;
 }
-
+ 
 .intro h2 {
     color: var(--rojo);
     font-size: 25px;
     margin-bottom: 7px;
 }
-
+ 
 .intro p {
     color: #666;
     line-height: 1.5;
 }
-
+ 
 /* DISTRIBUCIÓN */
-
+ 
 .contenido {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 290px;
     gap: 22px;
     align-items: start;
 }
-
+ 
 /* MAPA */
-
+ 
 .mapa-contenedor {
     background: white;
     border: 1px solid #ddd;
@@ -97,22 +100,22 @@ main {
     padding: 12px;
     box-shadow: 0 3px 12px rgba(0,0,0,.07);
 }
-
+ 
 #mapa {
     width: 100%;
     position: relative;
     line-height: 0;
 }
-
+ 
 #mapa img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 5px;
 }
-
+ 
 /* CAPA DE RECORRIDO */
-
+ 
 #capa-ruta {
     position: absolute;
     inset: 0;
@@ -122,7 +125,7 @@ main {
     pointer-events: none;
     overflow: visible;
 }
-
+ 
 #ruta {
     fill: none;
     stroke: var(--azul-ruta);
@@ -134,15 +137,15 @@ main {
     display: none;
     animation: animarRuta 1s linear infinite;
 }
-
+ 
 @keyframes animarRuta {
     to {
         stroke-dashoffset: -5.2;
     }
 }
-
+ 
 /* BOTONES DE LOS EDIFICIOS */
-
+ 
 .edificio {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -159,16 +162,16 @@ main {
     transition: .2s;
     box-shadow: 0 2px 5px rgba(0,0,0,.25);
 }
-
+ 
 .edificio:hover,
 .edificio.seleccionado {
     background: #7d0019;
     transform: translate(-50%, -50%) scale(1.25);
     z-index: 10;
 }
-
+ 
 /* POSICIONES ORIGINALES DE EDIFICIOS */
-
+ 
 #a { left: 25.1%; top: 78%; }
 #b { left: 15.2%; top: 72%; }
 #c { left: 7%; top: 69%; }
@@ -183,9 +186,9 @@ main {
 #l { left: 74.4%; top: 36%; }
 #m { left: 58%; top: 43%; }
 #n { left: 54.9%; top: 29.3%; }
-
+ 
 /* INDICADOR AQUÍ ESTÁS - TÓTEM */
-
+ 
 .you-are-here {
     position: absolute;
     left: 29.6%;
@@ -197,7 +200,7 @@ main {
     align-items: center;
     pointer-events: none;
 }
-
+ 
 .you-are-here-label {
     background: white;
     color: #222;
@@ -211,13 +214,13 @@ main {
     margin-bottom: 7px;
     line-height: 1.2;
 }
-
+ 
 .you-are-here-label::before {
     content: "●";
     color: #1677d2;
     margin-right: 7px;
 }
-
+ 
 .you-are-here-pin {
     width: 35px;
     height: 35px;
@@ -228,7 +231,7 @@ main {
     box-shadow: 0 3px 8px rgba(0,0,0,.25);
     position: relative;
 }
-
+ 
 .you-are-here-pin::after {
     content: "";
     position: absolute;
@@ -239,9 +242,9 @@ main {
     top: 9px;
     left: 9px;
 }
-
+ 
 /* AVISO DE UBICACIÓN */
-
+ 
 .location-notice {
     display: flex;
     align-items: center;
@@ -253,14 +256,14 @@ main {
     font-size: 14px;
     line-height: 1.4;
 }
-
+ 
 .location-notice span {
     font-size: 25px;
     color: var(--rojo);
 }
-
+ 
 /* INFORMACIÓN DEL RECORRIDO */
-
+ 
 .route-info {
     display: none;
     align-items: center;
@@ -275,15 +278,15 @@ main {
     font-size: 14px;
     line-height: 1.4;
 }
-
+ 
 .route-info.activo {
     display: flex;
 }
-
+ 
 .route-info strong {
     color: #145b9e;
 }
-
+ 
 .route-info button {
     background: var(--rojo);
     color: white;
@@ -293,13 +296,13 @@ main {
     cursor: pointer;
     font-weight: bold;
 }
-
+ 
 .route-info button:hover {
     background: var(--rojo-oscuro);
 }
-
+ 
 /* PANEL LATERAL */
-
+ 
 .panel {
     background: white;
     border: 1px solid #ddd;
@@ -307,47 +310,47 @@ main {
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,.07);
 }
-
+ 
 .panel h3 {
     background: var(--rojo);
     color: white;
     padding: 17px;
     font-size: 20px;
 }
-
+ 
 .panel-contenido {
     padding: 17px;
 }
-
+ 
 .panel-contenido h4 {
     color: var(--rojo);
     font-size: 21px;
     margin-bottom: 9px;
 }
-
+ 
 .panel-contenido p {
     font-size: 14px;
     line-height: 1.5;
     color: #555;
     min-height: 60px;
 }
-
+ 
 .seleccion-inicial {
     color: #777;
     font-size: 14px;
     line-height: 1.5;
 }
-
+ 
 .lista-edificios {
     border-top: 1px solid #ddd;
     padding: 14px 17px;
 }
-
+ 
 .lista-edificios h4 {
     margin-bottom: 10px;
     font-size: 15px;
 }
-
+ 
 .lista-edificios button {
     display: flex;
     align-items: center;
@@ -361,11 +364,11 @@ main {
     border-radius: 7px;
     font-size: 14px;
 }
-
+ 
 .lista-edificios button:hover {
     background: #fcecef;
 }
-
+ 
 .letra {
     background: var(--rojo);
     color: white;
@@ -378,13 +381,13 @@ main {
     font-weight: bold;
     flex-shrink: 0;
 }
-
+ 
 /* BUSCADOR */
-
+ 
 .buscador {
     margin-bottom: 15px;
 }
-
+ 
 .buscador input {
     width: 100%;
     padding: 12px;
@@ -393,13 +396,13 @@ main {
     font-size: 14px;
     outline: none;
 }
-
+ 
 .buscador input:focus {
     border-color: var(--rojo);
 }
-
+ 
 /* PIE DE PÁGINA */
-
+ 
 footer {
     background: #222;
     color: white;
@@ -408,57 +411,57 @@ footer {
     margin-top: 35px;
     font-size: 13px;
 }
-
+ 
 footer strong {
     color: #f2b7c2;
 }
-
+ 
 /* CELULARES */
-
+ 
 @media (max-width: 850px) {
     header {
         padding: 15px 4%;
     }
-
+ 
     .logo {
         font-size: 34px;
         padding-right: 13px;
     }
-
+ 
     .header-text h1 {
         font-size: 21px;
     }
-
+ 
     .contenido {
         grid-template-columns: 1fr;
     }
-
+ 
     .panel {
         width: 100%;
     }
-
+ 
     main {
         width: 95%;
         margin-top: 20px;
     }
-
+ 
     .edificio {
         width: 25px;
         height: 25px;
         font-size: 12px;
     }
-
+ 
 .you-are-here-label {
     font-size: 8px;
     padding: 4px 6px;
     margin-bottom: 3px;
 }
-
+ 
 .you-are-here-pin {
     width: 16px;
     height: 16px;
 }
-
+ 
 .you-are-here-pin::after {
     width: 5px;
     height: 5px;
@@ -466,42 +469,240 @@ footer strong {
     left: 4px;
 }
 }
-
+ 
 @media (max-width: 450px) {
     .logo {
         font-size: 28px;
     }
-
+ 
     .header-text h1 {
         font-size: 17px;
     }
-
+ 
     .header-text p {
         font-size: 12px;
     }
-
+ 
     .intro h2 {
         font-size: 21px;
     }
 }
+ 
+/* ===== MEJORAS VISUALES ===== */
+ 
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(#f2f2f5, #fafafa);
+    -webkit-font-smoothing: antialiased;
+}
+ 
+header {
+    border-bottom: 4px solid #7d0019;
+}
+ 
+@media (min-width: 851px) {
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+}
+ 
+.header-text h1 {
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+ 
+.header-text p {
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 13px;
+    opacity: .9;
+}
+ 
+.intro h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+ 
+.intro h2::before {
+    content: "";
+    width: 5px;
+    height: 26px;
+    background: var(--rojo);
+    border-radius: 3px;
+}
+ 
+.mapa-contenedor,
+.panel {
+    border: 1px solid #e6e6ea;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(20,20,40,.08);
+}
+ 
+#mapa img {
+    border-radius: 10px;
+}
+ 
+/* Letras del mapa */
+ 
+.edificio {
+    border-width: 3px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.3);
+    font-family: inherit;
+}
+ 
+.edificio.seleccionado {
+    animation: pulso 1.6s ease-out infinite;
+}
+ 
+@keyframes pulso {
+    0%   { box-shadow: 0 0 0 0 rgba(200,16,46,.55); }
+    70%  { box-shadow: 0 0 0 14px rgba(200,16,46,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,16,46,0); }
+}
+ 
+.edificio::after {
+    content: attr(data-nombre);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: white;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+    padding: 6px 9px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+}
+ 
+.edificio:hover::after,
+.edificio:focus-visible::after {
+    opacity: 1;
+}
+ 
+/* Línea de la ruta con borde blanco para que resalte */
+ 
+#ruta-borde {
+    fill: none;
+    stroke: white;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: none;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+ 
+#ruta {
+    filter: none;
+}
+ 
+/* Avisos */
+ 
+.location-notice {
+    background: white;
+    border: 1px solid #e6e6ea;
+    box-shadow: 0 4px 14px rgba(20,20,40,.05);
+}
+ 
+.route-info {
+    background: white;
+    border: 1px solid #dbe7f3;
+    border-left: 5px solid var(--azul-ruta);
+    box-shadow: 0 4px 14px rgba(22,119,210,.08);
+}
+ 
+.route-info p {
+    color: #555;
+    margin-top: 2px;
+}
+ 
+.route-info button {
+    transition: background .2s, transform .1s;
+}
+ 
+.route-info button:hover {
+    transform: translateY(-1px);
+}
+ 
+/* Panel lateral */
+ 
+.panel h3 {
+    font-size: 18px;
+    letter-spacing: .3px;
+    background: linear-gradient(110deg, #c8102e, #a00020);
+}
+ 
+.buscador input {
+    background: #f7f7f9;
+    transition: border-color .2s, box-shadow .2s;
+}
+ 
+.buscador input:focus {
+    background: white;
+    box-shadow: 0 0 0 3px rgba(200,16,46,.15);
+}
+ 
+.lista-edificios button {
+    border-left: 3px solid transparent;
+    transition: background .15s, transform .15s;
+}
+ 
+.lista-edificios button:hover {
+    transform: translateX(2px);
+}
+ 
+.lista-edificios button.activo {
+    background: #fcecef;
+    border-left-color: var(--rojo);
+    font-weight: 600;
+}
+ 
+/* Pie de página */
+ 
+footer {
+    background: #1f1f23;
+    border-top: 4px solid var(--rojo);
+    line-height: 1.7;
+}
+ 
+/* Accesibilidad */
+ 
+:focus-visible {
+    outline: 3px solid rgba(22,119,210,.55);
+    outline-offset: 2px;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    #ruta,
+    .edificio.seleccionado {
+        animation: none;
+    }
+}
 </style>
 </head>
-
+ 
 <body>
-
+ 
 <header>
 <div class="logo">
-    <img src="uvm_logo.png" alt="Logo UVM" style="width: 150px; height: auto;">
+    <img src="uvm_logo.png" alt="Logo UVM" style="width: 140px; height: auto;">
 </div>
-
+ 
     <div class="header-text">
         <h1>OrientaUVM</h1>
         <p>Campus Villahermosa</p>
     </div>
 </header>
-
+ 
 <main>
-
+ 
     <section class="intro">
         <h2>Encuentra tu ubicación</h2>
         <p>
@@ -510,35 +711,39 @@ footer strong {
             y visualizar cómo llegar desde el tótem de orientación.
         </p>
     </section>
-
+ 
     <div class="contenido">
-
+ 
         <section>
-
+ 
             <div class="mapa-contenedor">
-
+ 
                 <div id="mapa">
-
+ 
                     <img
                         src="Facultades.png"
                         alt="Croquis de UVM Campus Villahermosa"
                     >
-
+ 
                     <!-- CAPA SVG PARA LOS RECORRIDOS -->
-
+ 
                     <svg
                         id="capa-ruta"
                         viewBox="0 0 100 100"
                         preserveAspectRatio="none"
                     >
                         <polyline
+                            id="ruta-borde"
+                            points=""
+                        />
+                        <polyline
                             id="ruta"
                             points=""
                         />
                     </svg>
-
+ 
                     <!-- EDIFICIOS -->
-
+ 
                     <button class="edificio" id="a" data-edificio="A">A</button>
                     <button class="edificio" id="b" data-edificio="B">B</button>
                     <button class="edificio" id="c" data-edificio="C">C</button>
@@ -553,55 +758,55 @@ footer strong {
                     <button class="edificio" id="l" data-edificio="L">L</button>
                     <button class="edificio" id="m" data-edificio="M">M</button>
                     <button class="edificio" id="n" data-edificio="N">N</button>
-
+ 
                     <!-- TÓTEM: PUNTO DE INICIO FIJO -->
-
+ 
                     <div class="you-are-here">
                         <div class="you-are-here-label">
                             Aquí estás
                         </div>
-
+ 
                         <div class="you-are-here-pin"></div>
                     </div>
-
+ 
                 </div>
-
+ 
             </div>
-
+ 
             <div class="location-notice">
                 <span>📍</span>
                 <strong>
                     Tu punto de inicio es el tótem de orientación.
                 </strong>
             </div>
-
+ 
             <!-- INFORMACIÓN DE LA RUTA -->
-
+ 
             <div class="route-info" id="route-info">
-
+ 
                 <div>
                     <strong id="route-title">Recorrido activo</strong>
                     <p id="route-description">
                         Ruta desde el tótem hasta el edificio.
                     </p>
                 </div>
-
+ 
                 <button onclick="limpiarRuta()">
                     Quitar recorrido
                 </button>
-
+ 
             </div>
-
+ 
         </section>
-
+ 
         <!-- PANEL DE INFORMACIÓN -->
-
+ 
         <aside class="panel">
-
+ 
             <h3>Simbología y lugares</h3>
-
+ 
             <div class="panel-contenido">
-
+ 
                 <div class="buscador">
                     <input
                         type="text"
@@ -609,179 +814,179 @@ footer strong {
                         placeholder="Buscar edificio..."
                     >
                 </div>
-
+ 
                 <h4 id="titulo-lugar">Bienvenido</h4>
-
+ 
                 <p id="descripcion-lugar" class="seleccion-inicial">
                     Selecciona una letra del mapa o un edificio
                     de la lista para consultar su ubicación.
                 </p>
-
+ 
             </div>
-
+ 
             <div class="lista-edificios">
-
+ 
                 <h4>Edificios del campus</h4>
-
+ 
                 <div id="lista">
-
+ 
                     <button data-edificio="A">
                         <span class="letra">A</span> CAE
                     </button>
-
+ 
                     <button data-edificio="B">
                         <span class="letra">B</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="C">
                         <span class="letra">C</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="D">
                         <span class="letra">D</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="E">
                         <span class="letra">E</span> Área de comida
                     </button>
-
+ 
                     <button data-edificio="F">
                         <span class="letra">F</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="G">
                         <span class="letra">G</span> Biblioteca
                     </button>
-
+ 
                     <button data-edificio="H">
                         <span class="letra">H</span> Auditorio
                     </button>
-
+ 
                     <button data-edificio="I">
                         <span class="letra">I</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="J">
                         <span class="letra">J</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="K">
                         <span class="letra">K</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="L">
                         <span class="letra">L</span> Edificio de salones
                     </button>
-
+ 
                     <button data-edificio="M">
                         <span class="letra">M</span> Gimnasio
                     </button>
-
+ 
                     <button data-edificio="N">
                         <span class="letra">N</span> Edificio de salones
                     </button>
-
+ 
                 </div>
-
+ 
             </div>
-
+ 
         </aside>
-
+ 
     </div>
-
+ 
 </main>
-
+ 
 <footer>
     <p><strong>OrientaUVM</strong> | Universidad del Valle de México</p>
     <p>Campus Villahermosa · Sistema de orientación universitaria</p>
 </footer>
-
+ 
 <script>
-
+ 
 /* INFORMACIÓN DE LOS EDIFICIOS */
-
+ 
 const edificios = {
-
+ 
     A: {
         nombre: "CAE",
         descripcion: "Centro de Atención al Estudiante."
     },
-
+ 
     B: {
         nombre: "Edificio B",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     C: {
         nombre: "Edificio C",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     D: {
         nombre: "Edificio D",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     E: {
         nombre: "Área de comida",
         descripcion: "Espacio destinado a alimentos y convivencia de los estudiantes."
     },
-
+ 
     F: {
         nombre: "Edificio F",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     G: {
         nombre: "Biblioteca",
         descripcion: "Espacio para consulta, lectura y actividades de estudio."
     },
-
+ 
     H: {
         nombre: "Auditorio",
         descripcion: "Espacio para conferencias, presentaciones y actividades universitarias."
     },
-
+ 
     I: {
         nombre: "Edificio I",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     J: {
         nombre: "Edificio J",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     K: {
         nombre: "Edificio K",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     L: {
         nombre: "Edificio L",
         descripcion: "Edificio destinado a salones y actividades académicas."
     },
-
+ 
     M: {
         nombre: "Gimnasio",
         descripcion: "Espacio destinado a actividades deportivas y físicas."
     },
-
+ 
     N: {
         nombre: "Edificio N",
         descripcion: "Edificio destinado a salones y actividades académicas."
     }
-
+ 
 };
-
-
+ 
+ 
 /* RECORRIDOS DESDE EL TÓTEM */
-
+ 
 /* ============================================================
    RECORRIDOS POR PASILLOS
    Las coordenadas son porcentajes del mapa: [izquierda, arriba]
    ============================================================ */
-
+ 
 /* PUNTOS DE LOS PASILLOS (esquinas, cruces y entradas) */
 const nodos = {
     T: [29.6, 65.0],
@@ -828,7 +1033,7 @@ const nodos = {
     De: [11.9, 48.3],
     Ae: [22.8, 69.0],
 };
-
+ 
 /* QUÉ PUNTOS ESTÁN CONECTADOS ENTRE SÍ (solo por donde sí se camina) */
 const conexiones = [
     ['T', 'S1'],
@@ -875,13 +1080,13 @@ const conexiones = [
     ['K3', 'De'],
     ['Y2', 'Ae']
 ];
-
+ 
 /* PUNTO DE ENTRADA DE CADA EDIFICIO */
 const entradas = { A: 'Ae', B: 'Be', C: 'Ce', D: 'De', E: 'Ee', F: 'Fe', G: 'Ge', H: 'He', I: 'Ie', J: 'Je', K: 'Ke', L: 'Le', M: 'Me', N: 'Ne' };
-
+ 
 /* El mapa no es cuadrado (ancho / alto de la imagen); sirve para medir bien las distancias */
 const PROPORCION_X = 879 / 542;
-
+ 
 /* Lista de vecinos de cada punto */
 const vecinos = {};
 Object.keys(nodos).forEach(n => vecinos[n] = []);
@@ -892,7 +1097,7 @@ conexiones.forEach(([a, b]) => {
     vecinos[a].push([b, dist]);
     vecinos[b].push([a, dist]);
 });
-
+ 
 /* Posición del botón del edificio (la toma directo del mapa) */
 function posicionBoton(letra) {
     const boton = document.getElementById(letra.toLowerCase());
@@ -902,19 +1107,19 @@ function posicionBoton(letra) {
         Math.round(boton.offsetTop / mapa.clientHeight * 1000) / 10
     ];
 }
-
+ 
 /* CALCULA EL CAMINO MÁS CORTO DESDE EL TÓTEM (T) HASTA EL EDIFICIO */
 function calcularRuta(letra) {
     const inicio = "T";
     const fin = entradas[letra];
     if (!fin) return null;
-
+ 
     const distancia = {};
     const anterior = {};
     const pendientes = new Set(Object.keys(nodos));
     Object.keys(nodos).forEach(n => distancia[n] = Infinity);
     distancia[inicio] = 0;
-
+ 
     while (pendientes.size > 0) {
         let actual = null;
         pendientes.forEach(n => {
@@ -922,7 +1127,7 @@ function calcularRuta(letra) {
         });
         if (actual === fin || distancia[actual] === Infinity) break;
         pendientes.delete(actual);
-
+ 
         vecinos[actual].forEach(([v, d]) => {
             if (distancia[actual] + d < distancia[v]) {
                 distancia[v] = distancia[actual] + d;
@@ -930,168 +1135,199 @@ function calcularRuta(letra) {
             }
         });
     }
-
+ 
     if (distancia[fin] === Infinity) return null;
-
+ 
     const camino = [];
     for (let n = fin; n !== undefined; n = anterior[n]) camino.unshift(nodos[n]);
-
+ 
     camino.push(posicionBoton(letra));   // termina en el botón del edificio
     return camino;
 }
-
-
+ 
+ 
 /* ELEMENTOS DEL RECORRIDO */
-
+ 
 const ruta = document.getElementById("ruta");
+const rutaBorde = document.getElementById("ruta-borde");
 const routeInfo = document.getElementById("route-info");
-
-
+ 
+ 
 /* DIBUJAR RECORRIDO */
-
+ 
 function dibujarRuta(letra) {
-
+ 
     const puntos = calcularRuta(letra);
-
+ 
     if (!puntos) return;
-
+ 
     const coordenadas = puntos
         .map(punto => punto.join(","))
         .join(" ");
-
+ 
     ruta.setAttribute("points", coordenadas);
-
+    rutaBorde.setAttribute("points", coordenadas);
+ 
     ruta.style.display = "block";
-
+    rutaBorde.style.display = "block";
+ 
     routeInfo.classList.add("activo");
-
+ 
     document.getElementById("route-title").textContent =
         "Ruta hacia " + edificios[letra].nombre;
-
+ 
     document.getElementById("route-description").textContent =
         "Sigue la línea azul desde el tótem hasta el edificio " + letra + ".";
-
+ 
 }
-
-
+ 
+ 
 /* MOSTRAR INFORMACIÓN Y RECORRIDO */
-
+ 
 function seleccionarEdificio(letra) {
-
+ 
     const edificio = edificios[letra];
-
+ 
     if (!edificio) return;
-
+ 
     document.getElementById("titulo-lugar").textContent =
         letra + " · " + edificio.nombre;
-
+ 
     document.getElementById("descripcion-lugar").textContent =
         edificio.descripcion;
-
+ 
     /* ACTUALIZAR MARCADOR DEL MAPA */
-
+ 
     document.querySelectorAll(".edificio").forEach(boton => {
         boton.classList.remove("seleccionado");
     });
-
+ 
     const botonSeleccionado = document.getElementById(
         letra.toLowerCase()
     );
-
+ 
     if (botonSeleccionado) {
         botonSeleccionado.classList.add("seleccionado");
     }
-
+ 
     /* ACTUALIZAR BOTÓN DE LA LISTA */
-
+ 
     document.querySelectorAll("#lista button").forEach(boton => {
-
-        boton.style.background =
+ 
+        boton.classList.toggle(
+            "activo",
             boton.dataset.edificio === letra
-                ? "#fcecef"
-                : "white";
-
+        );
+ 
     });
-
+ 
     /* DIBUJAR NUEVA RUTA */
-
+ 
     dibujarRuta(letra);
-
+ 
+    /* EN CELULAR, SUBIR AL MAPA */
+ 
+    if (window.innerWidth <= 850) {
+        document.querySelector(".mapa-contenedor").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+ 
 }
-
-
+ 
+ 
 /* CLIC EN LOS MARCADORES DEL MAPA */
-
+ 
 document.querySelectorAll(".edificio").forEach(boton => {
-
+ 
     boton.addEventListener("click", () => {
-
+ 
         seleccionarEdificio(boton.dataset.edificio);
-
+ 
     });
-
+ 
 });
-
-
+ 
+ 
 /* CLIC EN LA LISTA */
-
+ 
 document.querySelectorAll("#lista button").forEach(boton => {
-
+ 
     boton.addEventListener("click", () => {
-
+ 
         seleccionarEdificio(boton.dataset.edificio);
-
+ 
     });
-
+ 
 });
-
-
+ 
+ 
 /* QUITAR RECORRIDO */
-
+ 
 function limpiarRuta() {
-
+ 
     ruta.style.display = "none";
-
+    rutaBorde.style.display = "none";
+ 
     ruta.setAttribute("points", "");
-
+    rutaBorde.setAttribute("points", "");
+ 
     routeInfo.classList.remove("activo");
-
+ 
     document.querySelectorAll(".edificio").forEach(boton => {
         boton.classList.remove("seleccionado");
     });
-
+ 
     document.querySelectorAll("#lista button").forEach(boton => {
-        boton.style.background = "white";
+        boton.classList.remove("activo");
     });
-
+ 
     document.getElementById("titulo-lugar").textContent =
         "Bienvenido";
-
+ 
     document.getElementById("descripcion-lugar").textContent =
         "Selecciona una letra del mapa o un edificio de la lista para consultar su ubicación.";
-
+ 
 }
-
-
+ 
+ 
+/* NOMBRE AL PASAR EL CURSOR SOBRE LAS LETRAS */
+ 
+document.querySelectorAll(".edificio").forEach(boton => {
+ 
+    const info = edificios[boton.dataset.edificio];
+ 
+    boton.dataset.nombre = info.nombre;
+ 
+    boton.setAttribute(
+        "aria-label",
+        "Edificio " + boton.dataset.edificio + ": " + info.nombre
+    );
+ 
+});
+ 
+ 
 /* BUSCADOR */
-
+ 
 document.getElementById("busqueda").addEventListener("input", function() {
-
+ 
     const texto = this.value.toLowerCase().trim();
-
+ 
     document.querySelectorAll("#lista button").forEach(boton => {
-
+ 
         const contenido = boton.textContent.toLowerCase();
-
+ 
         boton.style.display = contenido.includes(texto)
             ? "flex"
             : "none";
-
+ 
     });
-
+ 
 });
-
+ 
 </script>
-
+ 
 </body>
 </html>
+ 
